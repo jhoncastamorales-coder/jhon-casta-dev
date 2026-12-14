@@ -1,70 +1,79 @@
-const form = document.querySelector('form')!;
-const input = document.querySelector<HTMLInputElement>('#command')!;
-const output = document.querySelector('#output')!;
-const error = document.querySelector('#error')!;
-const expand = document.querySelector('#expand')!;
-const buttons = document.querySelectorAll<HTMLButtonElement>('[data-cmd]');
-const commands = [...new Set(Array.from(buttons, button => button.dataset.cmd!))];
-const aliases = new Map([
-  ['ls ./stack', 'stack'], ['ls', 'help'], ['cat experiencia.md', 'experiencia'],
-  ['perfil', 'whoami'], ['ayuda', 'help'], ['inicio', 'whoami'], ['ls ./stack/principal', 'whoami']
-]);
-const commandHistory: string[] = [];
-let cursor = 0;
-let draft = '';
+import { commands, parseCommand, type Command } from './commands';
 
-function render(cmd: string) {
-  output.querySelectorAll('section').forEach(section => {
-    section.hidden = section.id !== (cmd === 'whoami' ? 'perfil' : cmd);
-  });
-  buttons.forEach(button => {
-    if (button.closest('nav')) button.setAttribute('aria-pressed', String(button.dataset.cmd === cmd));
-  });
-}
+function mountTerminal() {
+  const form = document.querySelector('form');
+  const input = document.querySelector<HTMLInputElement>('#command');
+  const output = document.querySelector('#output');
+  const error = document.querySelector('#error');
+  const expand = document.querySelector<HTMLButtonElement>('#expand');
+  const nav = document.querySelector('nav');
+  if (!form || !input || !output || !error || !expand || !nav) return;
 
-function run(raw: string) {
-  const value = raw.trim().toLowerCase().replace(/^\.\//, '').replace(/\s+/g, ' ') || 'help';
-  const cmd = aliases.get(value) ?? value;
-  commandHistory.push(value);
-  cursor = commandHistory.length;
-  draft = input.value = '';
-  if (!commands.includes(cmd)) {
-    error.textContent = 'Comando desconocido. Escribe help para ver las opciones.';
-    input.focus();
-    return;
-  }
-  error.textContent = '';
-  render(cmd);
-  if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-}
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-cmd]');
+  const history: Command[] = [];
+  let cursor = 0;
+  const render = (cmd: Command) => {
+    const target = cmd === 'whoami' ? 'perfil' : cmd;
+    output.querySelectorAll('section').forEach(section => {
+      section.hidden = section.id !== target;
+    });
+    nav.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.cmd === cmd));
+    });
+  };
 
-form.onsubmit = event => {
-  event.preventDefault();
-  run(input.value);
-};
-buttons.forEach(button => button.onclick = () => run(button.dataset.cmd!));
-input.onkeydown = event => {
-  if (event.key === 'Tab' && !event.shiftKey && input.value) {
-    const matches = commands.filter(cmd => cmd.startsWith(input.value.toLowerCase()));
-    if (matches.length === 1 && matches[0] !== input.value) {
-      event.preventDefault();
-      input.value = matches[0];
+  const run = (raw: string) => {
+    const cmd = parseCommand(raw);
+    input.value = '';
+    cursor = history.length;
+    if (!cmd) {
+      error.textContent = 'Comando desconocido. Escribe help para ver las opciones.';
+      input.focus();
+      return;
     }
-  }
-  if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+    if (cmd === 'clear') history.length = 0;
+    else if (history.at(-1) !== cmd) {
+      history.push(cmd);
+      if (history.length > 50) history.shift();
+    }
+    cursor = history.length;
+    error.textContent = cmd === 'clear' ? 'Historial borrado.' : '';
+    render(cmd);
+    if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  };
+
+  form.onsubmit = event => {
     event.preventDefault();
-    if (cursor === commandHistory.length) draft = input.value;
-    cursor = Math.max(0, Math.min(commandHistory.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
-    input.value = commandHistory[cursor] ?? draft;
-  }
-};
-expand.addEventListener('click', () => {
-  const wide = document.body.classList.toggle('wide');
-  expand.setAttribute('aria-pressed', String(wide));
-  const label = wide ? 'Restaurar tamaño' : 'Ampliar terminal';
-  expand.setAttribute('aria-label', label);
-  expand.setAttribute('title', label);
-});
-form.hidden = document.querySelector('nav')!.hidden = false;
-render('whoami');
+    run(input.value);
+  };
+  buttons.forEach(button => button.onclick = () => run(button.dataset.cmd ?? ''));
+  input.onkeydown = event => {
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && event.repeat) event.preventDefault();
+    if (event.key === 'Tab' && !event.shiftKey && input.value) {
+      const matches = Object.keys(commands).filter(cmd => cmd.startsWith(input.value.toLowerCase()));
+      if (matches.length === 1 && matches[0] !== input.value) {
+        event.preventDefault();
+        input.value = matches[0];
+      }
+    }
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      cursor = Math.max(0, Math.min(history.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
+      input.value = history[cursor] ?? '';
+    }
+    if (event.key === 'Escape') run('whoami');
+  };
+  expand.onclick = () => {
+    const wide = document.body.classList.toggle('wide');
+    expand.setAttribute('aria-pressed', String(wide));
+    const label = wide ? 'Restaurar tamaño' : 'Ampliar terminal';
+    expand.setAttribute('aria-label', label);
+    expand.title = label;
+  };
+  render('whoami');
+  form.hidden = nav.hidden = expand.hidden = false;
+}
+
+mountTerminal();
