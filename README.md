@@ -52,7 +52,8 @@ La terminal mantiene hasta 50 comandos reconocidos en memoria. Clarity solo se c
 
 ## Operación
 
-- GitHub Actions ejecuta **Verificar portafolio** en solicitudes de cambio y al actualizar `main`. El flujo de disponibilidad realiza una comprobación diaria y se puede lanzar manualmente. Revisa los avisos de Actions y el consumo de minutos de tu cuenta.
+- GitHub Actions ejecuta **Verificar portafolio** en solicitudes de cambio y al actualizar `main`. El [monitor de disponibilidad](https://github.com/jhoncastamorales-coder/jhon-casta-dev/actions/workflows/availability.yml) se programa cada hora al minuto 23 UTC y se puede lanzar manualmente. GitHub puede retrasar las ejecuciones. Tres respuestas fallidas de la portada activan un error. Las cabeceras se comprueban por separado.
+- Para recibir avisos del flujo en [Notificaciones de GitHub](https://github.com/settings/notifications), activa las notificaciones de Actions por correo o web y selecciona solo ejecuciones fallidas. GitHub envía los avisos programados al usuario que creó o modificó el horario. Revisa el consumo de minutos de tu cuenta.
 - Workers Builds puede publicar independientemente de Actions. Para bloquear cambios fallidos, protege `main` con una regla que exija solicitudes de cambio y el estado **Verificar portafolio** antes de fusionar. En el panel de Cloudflare usa `pnpm run check` como comando de compilación para incluir los tipos.
 - Comprueba la autenticación de dos factores en ambas cuentas, la detección de secretos y protección de envíos en GitHub, y los permisos del token de compilación en Cloudflare. Los flujos incluidos solo leen el repositorio y no requieren credenciales de publicación.
 - El Worker sirve archivos estáticos. La caché de un año solo se aplica a los recursos versionados de `/_astro/`. Revisa [límites de Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) al añadir funciones de servidor.

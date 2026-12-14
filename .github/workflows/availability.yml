@@ -1,7 +1,7 @@
 name: Disponibilidad del portafolio
 on:
   schedule:
-    - cron: '23 13 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,8 +15,23 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Verificar la portada y cabeceras públicas
+      - name: Comprobar la portada con tres intentos
+        id: home
+        shell: bash
         run: |
-          curl --fail --silent --show-error --max-time 15 --retry 2 https://jhon-casta-dev.jhoncastamorales.workers.dev/ -o "$RUNNER_TEMP/portfolio.html"
-          grep -Fq 'Jhon Castaño | Backend Developer' "$RUNNER_TEMP/portfolio.html"
-          node scripts/check-headers.mjs https://jhon-casta-dev.jhoncastamorales.workers.dev/
+          url=https://jhon-casta-dev.jhoncastamorales.workers.dev/
+          for attempt in 1 2 3; do
+            if code=$(curl --silent --show-error --max-time 15 --write-out '%{http_code}' "$url" -o "$RUNNER_TEMP/portfolio.html") &&
+               [[ "$code" == 200 ]] &&
+               grep -Fq 'Jhon Castaño | Backend Developer' "$RUNNER_TEMP/portfolio.html"; then
+              exit 0
+            fi
+            echo "Intento $attempt de 3 · HTTP $code"
+            if [[ "$attempt" != 3 ]]; then sleep 15; fi
+          done
+          echo "::error title=Posible caída del portafolio::La portada no respondió correctamente tras tres intentos."
+          echo "### Posible caída del [portafolio]($url)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Revisa la última publicación del Worker y el estado de Cloudflare." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - name: Comprobar las cabeceras públicas
+        run: node scripts/check-headers.mjs https://jhon-casta-dev.jhoncastamorales.workers.dev/
