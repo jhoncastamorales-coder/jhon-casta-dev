@@ -2,6 +2,7 @@
 import '@fontsource-variable/manrope/index.css';
 import '../styles/portfolio.css';
 import photo from '../../logo.jpeg';
+import preview from '../portfolio-preview.jpg';
 import Starfield from '../components/Starfield.astro';
 import {
   siGithub, siAstro, siVuedotjs, siTypescript, siPinia, siVite,
@@ -19,6 +20,9 @@ const stack = [
   { category: 'Pruebas', tools: [siPostman, { ...siInsomnia, hex: 'A88BFF' }, { title: 'Playwright' }, siK6] }
 ];
 const title = 'Jhon Castaño | Backend Developer';
+const canonical = new URL('/', Astro.site ?? Astro.url);
+const previewURL = new URL(preview.src, canonical);
+const previewAlt = 'Jhon Castaño, Backend Developer. NestJS, TypeScript y MariaDB.';
 const description = 'Desarrollador backend y fullstack en Santa Marta, Colombia. NestJS, TypeScript y MariaDB. Disponible para trabajo remoto.';
 const experience = [
   ['Arquitectura de software', 'Aplico principios SOLID y elijo entre arquitectura hexagonal, diseño guiado por el dominio (DDD) y arquitectura modular según las necesidades de cada proyecto.'],
@@ -34,10 +38,34 @@ const experience = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_CO" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(photo.src, Astro.site ?? Astro.url)} />
+    <meta property="og:image" content={previewURL} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={preview.width} />
+    <meta property="og:image:height" content={preview.height} />
+    <meta property="og:image:alt" content={previewAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={previewURL} />
+    <meta name="twitter:image:alt" content={previewAlt} />
     <link rel="icon" href="/jc.svg" />
+    {import.meta.env.PROD && (
+      <script is:inline define:vars={{ productionOrigin: canonical.origin }}>
+        if (location.origin === productionOrigin) {
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zt4izudtgx");
+        }
+      </script>
+    )}
   </head>
   <body>
     <Starfield />
@@ -116,7 +144,7 @@ const experience = [
           <section id="github" hidden><a href={github}>{github} ↗</a></section>
         </div>
         <div id="error" role="status"></div>
-        <form hidden>
+        <form hidden data-clarity-mask="true">
           <label for="command" class="prompt">jhon@portfolio<em>:<b>~</b>$</em></label>
           <input id="command" aria-label="Comando" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Escribe 'help' para empezar" />
           <button aria-label="Ejecutar comando" title="Ejecutar comando">↵</button>
