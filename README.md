@@ -1,4 +1,4 @@
-﻿# Jhon Casta · Portafolio
+﻿# Jhon Castaño · Portafolio
 
 Sitio estático construido con Astro para Cloudflare Pages. Usa Node.js 22 o superior y pnpm 12.18.0.
 

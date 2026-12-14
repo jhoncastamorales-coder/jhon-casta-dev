@@ -68,6 +68,17 @@ p { color: #c2c3ca; font: 500 17px/1.7 'Manrope Variable', sans-serif; max-width
 .meta span, a { gap: 8px }
 .available { color: var(--green) }
 .available i { width: 8px; height: 8px; box-shadow: 0 0 8px #68dfa155 }
+@keyframes cursor-blink {
+  50% { opacity: 0 }
+}
+@keyframes availability-glow {
+  from { opacity: .6; box-shadow: 0 0 4px #68dfa144, 0 0 8px #68dfa111 }
+  to { opacity: 1; box-shadow: 0 0 7px #68dfa1cc, 0 0 16px #68dfa188 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .available i { animation: availability-glow 1.6s ease-in-out infinite alternate }
+  .cursor { animation: cursor-blink 1s step-end infinite }
+}
 #stack dl { margin: 15px 0 0; font-size: 15px }
 .primary-stack { display: flex; margin-top: 18px; gap: 12px clamp(12px, 3vw, 36px) }
 #stack dt { color: var(--amber) }
@@ -146,7 +157,7 @@ dt { color: var(--green) }
   .bio { margin: 22px 0 28px; grid-template-columns: 1fr 26%; gap: 0 5px }
   .bio > div { display: contents }
   figure { grid-area: 1 / 2 / 3 / 3; padding: 5px }
-  h1 { font-size: 9vw; align-self: end }
+  h1 { font-size: 7.6vw; align-self: end }
   h2 { font-size: 5vw; margin: 4px 0 }
   .bio p, .meta { grid-column: 1 / -1; margin-top: 16px }
   p { font-size: 15px }
