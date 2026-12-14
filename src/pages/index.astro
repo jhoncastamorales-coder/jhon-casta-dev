@@ -157,6 +157,12 @@ const experience = [
       import '../terminal';
 
       if (import.meta.env.PROD && location.origin === import.meta.env.SITE?.replace(/\/$/, '')) {
+        // Clarity necesita la cola antes de cargar la etiqueta asíncrona.
+        const client = window as Window & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[][] } };
+        if (!client.clarity) {
+          const queue: unknown[][] = [];
+          client.clarity = Object.assign((...args: unknown[]) => { queue.push(args); }, { q: queue });
+        }
         const tag = document.createElement('script');
         tag.async = true;
         tag.src = 'https://www.clarity.ms/tag/zt4izudtgx';
