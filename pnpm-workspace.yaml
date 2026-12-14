@@ -2,3 +2,8 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+
+# Retirar cuando Astro y SVGO resuelvan las versiones corregidas por sí solos.
+overrides:
+  'sharp@0.35.4': 0.35.5
+  'css-what@7': 8.1.0

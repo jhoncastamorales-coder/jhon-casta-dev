@@ -1,6 +1,6 @@
 ﻿# Jhon Castaño · Portafolio
 
-Sitio estático construido con Astro para Cloudflare Workers Static Assets. Usa Node.js 22 o superior y pnpm 12.18.0.
+Sitio estático construido con Astro para Cloudflare Workers Static Assets. Usa Node.js 24.22.1 (`.node-version`) y pnpm 12.18.0 (`packageManager`).
 
 ## Desarrollo local
 
@@ -14,6 +14,7 @@ Abre http://localhost:4321. Para agregar dependencias, usa `pnpm add` y guarda l
 | Comando | Función |
 | --- | --- |
 | `pnpm check` | Compila y comprueba los tipos |
+| `pnpm audit` | Consulta avisos de seguridad de las dependencias |
 | `pnpm build` | Genera el sitio en `dist/` |
 | `pnpm preview` | Compila y sirve una vista previa local |
 | `pnpm run deploy` | Compila y publica en Workers desde tu equipo |
