@@ -1,50 +1,84 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
----
+import '@fontsource-variable/manrope/index.css';
+import '../styles/portfolio.css';
+import photo from '../../logo.jpeg';
+import { siGithub, siNestjs, siTypescript, siPostgresql, siVuedotjs, siDocker } from 'simple-icons';
 
+const github = 'https://github.com/jhoncastamorales-coder';
+const stack = [siNestjs, siTypescript, siPostgresql, siVuedotjs, siDocker];
+const title = 'Jhon Casta | Backend Developer';
+const description = 'Desarrollador backend y fullstack en Santa Marta, Colombia. NestJS, TypeScript, PostgreSQL, Vue.js y Docker. Disponible para trabajo remoto.';
+const experience = [
+  ['Arquitectura de software', 'Aplico principios SOLID y elijo entre arquitectura hexagonal, diseño guiado por el dominio (DDD) y arquitectura modular según las necesidades de cada proyecto.'],
+  ['Infraestructura y datos', 'Administro servidores VPS y bases de datos relacionales en producción. Integro aplicaciones con AWS S3, Google Cloud Storage y servidores SFTP.'],
+  ['Pruebas y rendimiento', 'Uso Playwright para comprobar los flujos de usuario en el navegador y k6 para evaluar cómo responde el backend bajo carga.'],
+  ['Desarrollo asistido por IA', 'Integro SDD, ODD y agentes de desarrollo en el análisis, la planificación, la implementación y las pruebas. Reviso las decisiones técnicas y valido los resultados.']
+];
+---
 <!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(photo.src, Astro.site ?? Astro.url)} />
+    <link rel="icon" href="/jc.svg" />
+  </head>
+  <body id="inicio">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#inicio"><span>&lt;/&gt;</span> jhoncasta<span>.dev</span></a>
+        <nav aria-label="Principal">
+          <a href="#perfil">Sobre mí</a>
+          <a href="#stack">Stack</a>
+          <a href="#experiencia">Experiencia</a>
+        </nav>
+        <a class="outline" href={github}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path}/></svg>
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero" id="perfil">
+        <div>
+          <div class="status">Disponible para trabajo remoto</div>
+          <h1>Jhon Casta<span>.</span></h1>
+          <h2>Backend Developer</h2>
+          <p>Desarrollador fullstack con enfoque en backend y arquitectura de software. Diseño sistemas que los equipos pueden mantener, operar y hacer evolucionar.</p>
+          <div class="actions">
+            <a class="button" href="#experiencia">Ver experiencia <span aria-hidden="true">↓</span></a>
+            <div class="location">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+              Santa Marta, Colombia
+            </div>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src={photo.src} width={photo.width} height={photo.height} alt="Retrato de Jhon Casta" fetchpriority="high" />
+        </div>
+      </section>
+      <section id="stack">
+        <h2 class="label">Stack principal</h2>
+        <ul>
+          {stack.map(icon => <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill={'#' + icon.hex}><path d={icon.path}/></svg>
+            {icon.title}
+          </li>)}
+        </ul>
+      </section>
+      <section id="experiencia">
+        <h2>Experiencia<span>.</span></h2>
+        <p>Antes de elegir una arquitectura, busco entender el problema y qué tendrá que cambiar con el tiempo. Me interesan especialmente los productos SaaS y la infraestructura en la nube.</p>
+        {experience.map(([heading, body], i) => <article>
+          <h3><span>0{i+1}</span>{heading}</h3>
+          <p>{body}</p>
+        </article>)}
+      </section>
+    </main>
+    <footer class="wrap bar"><a href={github}>Jhon Casta · GitHub ↗</a><a href="#inicio">Volver arriba ↑</a></footer>
+  </body>
 </html>

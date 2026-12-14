@@ -1,22 +1,21 @@
 {
 	"name": "jhon-casta-dev",
-	"description": "Build a personal website, blog, or portfolio with Astro.",
-	"cloudflare": {
-		"label": "Astro Framework Starter",
-		"products": [
-			"Workers"
-		],
-		"categories": [],
-		"preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/394ca3c9-d351-4036-035a-9f6dfa26dd00/public",
-		"preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/f40a6577-eed5-4f3e-cef4-b5ef0a1be100/preview",
-		"publish": true
+	"packageManager": "pnpm@12.18.0",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"onFail": "error"
+		}
 	},
+	"description": "Build a personal website, blog, or portfolio with Astro.",
 	"dependencies": {
 		"@astrojs/cloudflare": "12.6.12",
 		"@astrojs/mdx": "4.3.13",
 		"@astrojs/rss": "4.0.14",
 		"@astrojs/sitemap": "3.6.1",
+		"@fontsource-variable/manrope": "^5.3.2",
 		"astro": "5.16.9",
+		"simple-icons": "^16.41.0",
 		"typescript": "5.9.3"
 	},
 	"devDependencies": {
@@ -29,11 +28,10 @@
 	"scripts": {
 		"astro": "astro",
 		"build": "astro build",
-		"cf-typegen": "wrangler types",
-		"check": "astro build && tsc && wrangler deploy --dry-run",
-		"deploy": "wrangler deploy",
+		"check": "astro build && tsc --noEmit",
+		"deploy": "astro build && wrangler pages deploy",
 		"dev": "astro dev",
-		"preview": "astro build && wrangler dev"
+		"preview": "astro build && astro preview"
 	},
 	"type": "module"
 }
