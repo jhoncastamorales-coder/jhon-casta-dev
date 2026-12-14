@@ -25,3 +25,9 @@ Abre http://localhost:4321. Para agregar dependencias, usa `pnpm add` y guarda l
 Usa `pnpm run build` para compilar y `pnpm wrangler deploy` para publicar los archivos de `dist/`. El nombre del Worker debe coincidir con `name` en `wrangler.json`. Define `SITE_URL` con la URL pública definitiva para el sitemap y las imágenes sociales.
 
 Para validar la configuración sin publicar, ejecuta `pnpm run build` y luego `pnpm wrangler deploy --dry-run`.
+
+## Cabeceras de seguridad
+
+Cloudflare aplica las reglas de `public/_headers` al servir los archivos estáticos. Después de publicar, ejecuta `pnpm run check:headers` para comparar las cabeceras públicas con las del repositorio.
+
+Para probarlas en local, ejecuta `pnpm build` y `pnpm exec wrangler dev --local`. En otra terminal ejecuta `pnpm run check:headers http://127.0.0.1:8787/` con el puerto que indique Wrangler. La vista previa de Astro por sí sola no aplica estas reglas.

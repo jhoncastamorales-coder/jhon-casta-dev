@@ -55,17 +55,7 @@ const experience = [
     <meta name="twitter:image" content={previewURL} />
     <meta name="twitter:image:alt" content={previewAlt} />
     <link rel="icon" href="/jc.svg" />
-    {import.meta.env.PROD && (
-      <script is:inline define:vars={{ productionOrigin: canonical.origin }}>
-        if (location.origin === productionOrigin) {
-          (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-          })(window, document, "clarity", "script", "zt4izudtgx");
-        }
-      </script>
-    )}
+    <link rel="stylesheet" href="/stars.css" />
   </head>
   <body>
     <Starfield />
@@ -165,6 +155,13 @@ const experience = [
     </main>
     <script>
       import '../terminal';
+
+      if (import.meta.env.PROD && location.origin === import.meta.env.SITE?.replace(/\/$/, '')) {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.clarity.ms/tag/zt4izudtgx';
+        document.head.append(tag);
+      }
     </script>
   </body>
 </html>

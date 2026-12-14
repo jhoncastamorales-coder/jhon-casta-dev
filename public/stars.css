@@ -1,0 +1,27 @@
+.sky {
+  --tile: 768px;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #1b2735, #090a0f);
+}
+.sky > div {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--tile));
+}
+.sky > .small { background-image: url('/stars-small.svg'); animation-duration: 24s }
+.sky > .medium { background-image: url('/stars-medium.svg'); animation-duration: 48s }
+.sky > .large { background-image: url('/stars-large.svg'); animation-duration: 72s }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky > div {
+    animation-name: ascend;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+@keyframes ascend {
+  to { transform: translateY(calc(-1 * var(--tile))) }
+}
