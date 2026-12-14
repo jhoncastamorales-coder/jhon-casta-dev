@@ -1,0 +1,168 @@
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --amber: oklch(from #ffab67 l c h);
+    --green: oklch(from #68dfa1 l c h);
+    --glow: oklch(from var(--amber) l c h / .12);
+  }
+}
+h1, h2, h3 { text-wrap: balance }
+p { text-wrap: pretty }
+.screen, .bio > *, dd, button, .line, li { min-width: 0; overflow-wrap: anywhere }
+.bio { grid-template-columns: minmax(0,1fr) 28% }
+#output:focus-visible { outline: 1px dashed var(--amber); outline-offset: 6px }
+#output { view-transition-name: terminal-output }
+:root { view-transition-name: none }
+::view-transition-group(terminal-output) { animation-duration: .16s }
+::view-transition-old(terminal-output) { animation-duration: .09s }
+::view-transition-new(terminal-output) { animation-duration: .18s }
+.line { width: fit-content; max-width: 100%; margin-bottom: .75rem }
+.line:not(:has(.prompt)) { color: var(--green) }
+.toolbar, .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center }
+.toolbar { justify-self: end; gap: .25rem }
+.toolbar > button, #expand, .actions > *, #choices button, [data-close] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  border-radius: .45rem;
+}
+#launcher { gap: .4rem }
+kbd { font: inherit; font-size: .8125rem }
+button:hover, .actions a:hover { background-color: var(--glow,#ffab671c) }
+#options, dialog {
+  color: #faf8f4;
+  background: #18191c;
+  border: 1px solid #48494f;
+  border-radius: .8rem;
+  box-shadow: 0 1.5rem 5rem #0009;
+  max-height: 82dvh;
+  overscroll-behavior: contain;
+  overflow: auto;
+  font: 1rem/1.5 Consolas, monospace;
+  text-align: left;
+}
+#options {
+  position: fixed;
+  z-index: 4;
+  inset: 4rem max(1rem, (100vw - 1090px) / 2 + 1rem) auto auto;
+  width: min(16rem,90vw);
+  padding: .5rem;
+  margin: 0;
+}
+@supports (position-area: bottom) {
+  #tools { anchor-name: --menu-toggle }
+  #options {
+    position-anchor: --menu-toggle;
+    inset: auto;
+    position-area: bottom span-left;
+    justify-self: end;
+    margin-top: 4px;
+    position-try-fallbacks: flip-block;
+  }
+}
+#options button, .command-list button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  padding: .7rem;
+  gap: 1rem;
+  border-radius: .35rem;
+}
+.command-list button { justify-content: space-between; align-items: center }
+.command-list span { font-size: .875rem; color: var(--muted); text-align: end }
+#filter { padding: .75rem; border: 1px solid #65666d; border-radius: .35rem; width: 100%; margin-bottom: .7rem }
+dialog { width: min(34rem,94vw); padding: clamp(1rem, 3vw, 2rem) }
+dialog::backdrop { background: #030406ca }
+body:has(dialog[open]) { overflow: hidden }
+dialog h2 { margin-top: 0 }
+[data-close] { color: var(--amber); padding-inline: .8rem }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: 1rem }
+.project-grid article {
+  border: 1px solid #393a3d;
+  background: #17181a;
+  border-radius: .65rem;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+}
+.project-grid small { color: var(--green) }
+.project-grid h3 { margin: .75rem 0; font-size: 1.25rem }
+.project-grid article > p { flex-grow: 1 }
+.actions { margin-top: 1.25rem }
+.actions > * { padding: .5rem .75rem; border: 1px solid #48494f; color: var(--amber); text-align: center }
+.actions a { border-color: transparent }
+.fetch { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center }
+.fetch pre { color: var(--amber); font-size: clamp(1rem,.75rem + 1cqi,1.5rem); line-height: 1.14 }
+#notice:not(:empty), #manual-copy { margin-top: .8rem; color: var(--green); overflow-wrap: anywhere }
+.editor { display: flex; position: relative; flex: 1; min-width: 0 }
+#command { min-height: 2.5rem }
+#command:focus:placeholder-shown, .block-caret #command:focus { caret-color: transparent }
+#command:focus:placeholder-shown::placeholder { color: transparent }
+#command:focus:placeholder-shown + .block, .block-caret #command:focus + .block {
+  position: absolute;
+  pointer-events: none;
+  inset: 50% auto auto var(--caret-offset, 0);
+  translate: 0 -50%;
+  width: .9ch;
+  height: 1.15em;
+  background: var(--amber);
+}
+@supports (caret-shape: block) { #command:not(:placeholder-shown) { caret-shape: block } }
+@media (prefers-reduced-motion: no-preference) {
+  #command:focus + .block { animation: cursor-blink 1s step-end infinite }
+}
+form { flex-wrap: wrap }
+#suggestions { flex-basis: 100%; display: flex; flex-wrap: wrap; grid-column: 1/-1; gap: .5rem }
+#suggestions button { font-size: .9rem; border: 1px solid #48494f; padding-inline: 1rem; border-radius: .5rem }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+nav { gap: .25rem 1rem }
+nav button { min-height: 2.5rem }
+body:is(.paused,.inactive) *,body:is(.paused,.inactive) *::before { animation-play-state: paused !important }
+body.paused .cursor, body.paused .block { animation: none !important }
+@media (pointer: coarse) {
+  button, nav button, .toolbar > button, #expand, summary, .github-button { min-height: 44px }
+  .toolbar > button { min-width: 44px }
+}
+@container (max-width: 49rem) {
+  .bio { grid-template-columns: minmax(0,1fr) 31% }
+  header { grid-template-columns: auto 1fr auto; column-gap: .5rem }
+  header > span { justify-self: center }
+  kbd { display: none }
+  footer nav { flex: 1 1 100% }
+}
+@container (max-width: 40rem) {
+  .bio { grid-template-columns: minmax(0,1fr) 26% }
+  .toolbar { gap: 0 }
+  .actions > * { max-width: 100% }
+  #options { width: min(16rem,85vw) }
+  ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)) }
+  .primary-stack { display: flex }
+  .command-list button { flex-wrap: wrap; gap: .25rem }
+  .command-list span { text-align: left }
+}
+@container (max-width: 28rem) {
+  .lights, header > span b { display: none }
+  header { grid-template-columns: 1fr auto; padding: .25rem .625rem }
+  header > span { justify-self: start; overflow-wrap: anywhere }
+  .prompt { white-space: normal; overflow-wrap: anywhere }
+  dl div { grid-template-columns: minmax(0,1fr); gap: .2rem }
+}
+@container (max-width: 18rem) {
+  header > span { display: none }
+  .bio { display: block }
+  figure { max-width: 8rem; margin-top: 1rem }
+  .screen { padding: .8rem }
+  .toolbar { flex-wrap: wrap }
+}
+@media (forced-colors: active) {
+  .sky, .lights { display: none }
+  button, .actions a, .github-button { border: 1px solid ButtonText }
+  button[aria-pressed=true] { text-decoration: underline; color: Highlight }
+  :focus-visible { outline: 2px solid Highlight !important }
+  .block, .available i { border: 2px solid CanvasText }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: #efeff1; --line: #999 }
+  p { color: #fff }
+}

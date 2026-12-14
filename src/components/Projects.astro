@@ -1,0 +1,42 @@
+---
+const projects = [
+  {
+    id: 'little-star-download',
+    title: 'Little Star',
+    tech: 'Kotlin · Android',
+    summary: 'Guarda videos y música en tu teléfono desde un enlace.',
+    detail: 'La aplicación muestra una vista previa y las calidades disponibles antes de descargar. El proceso se realiza en el dispositivo, sin enviar el enlace a un servidor intermediario.',
+  },
+  {
+    id: 'jhon-casta-dev',
+    title: 'Terminal personal',
+    tech: 'Astro · TypeScript · Cloudflare',
+    summary: 'Explora mi perfil con comandos, atajos de teclado y enlaces directos.',
+    detail: 'Astro genera el sitio estático. La terminal interpreta los comandos en el navegador y permite volver a las secciones sin conexión. Playwright comprueba la navegación, la accesibilidad y el consentimiento.',
+  },
+];
+---
+<section id="projects" aria-label="Proyectos">
+  <h2>Proyectos</h2>
+  <div class="project-grid">
+    {projects.map(project => (
+      <article>
+        <small>{project.tech}</small>
+        <h3>{project.title}</h3>
+        <p>{project.summary}</p>
+        <div class="actions">
+          <button hidden data-dialog={project.id} aria-haspopup="dialog" aria-label={'Detalles de ' + project.title}>Detalles</button>
+          <a href={'https://github.com/jhoncastamorales-coder/' + project.id} rel="noreferrer" aria-label={'Código de ' + project.title}>Código ↗</a>
+        </div>
+        <dialog id={project.id} aria-labelledby={project.id + '-title'}>
+          <h2 id={project.id + '-title'}>{project.title}</h2>
+          <p>{project.detail}</p>
+          <div class="actions">
+            <button type="button" data-close autofocus>Cerrar</button>
+            <a href={'https://github.com/jhoncastamorales-coder/' + project.id} rel="noreferrer">Ver en GitHub ↗</a>
+          </div>
+        </dialog>
+      </article>
+    ))}
+  </div>
+</section>

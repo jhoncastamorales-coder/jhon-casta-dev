@@ -27,14 +27,14 @@ if (process.argv.includes('--history')) {
   if (hits.size) throw new Error('Revisar estos archivos antes de publicar: ' + [...hits].join(', '));
 }
 
-const allowed = /^(?:\.assetsignore|_headers|index\.html|404\.html|privacidad\/index\.html|jc\.svg|stars(?:\.css|-(?:small|medium|large)\.svg)|sitemap-(?:index|\d+)\.xml|_astro\/[\w.-]+\.(?:css|js|woff2|jpg|jpeg|webp|avif))$/;
+const allowed = /^(?:\.assetsignore|_headers|index\.html|404\.html|privacidad\/index\.html|sw\.js|manifest\.webmanifest|icon-(?:192|512)\.png|jc\.svg|stars(?:\.css|-(?:small|medium|large)\.svg)|sitemap-(?:index|\d+)\.xml|_astro\/[\w.-]+\.(?:css|js|woff2|jpg|jpeg|webp|avif))$/;
 let count = 0;
 for (const entry of await readdir('dist', { recursive: true })) {
   const file = entry.replaceAll('\\', '/');
   if ((await lstat('dist/' + file)).isDirectory()) continue;
   if (!allowed.test(file) || privateFile.test(file)) throw new Error('Archivo inesperado en dist/' + file);
   const data = await readFile('dist/' + file);
-  if (/\.(jpe?g|webp|avif)$/i.test(file)) {
+  if (/\.(jpe?g|webp|avif|png)$/i.test(file)) {
     const meta = await sharp(data).metadata();
     if (meta.exif || meta.xmp || meta.iptc) throw new Error('Metadatos personales posibles en ' + file);
   } else if (!file.endsWith('.woff2')) {

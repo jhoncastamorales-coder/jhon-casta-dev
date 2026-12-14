@@ -1,0 +1,34 @@
+---
+import { commands } from '../commands';
+---
+<div class="toolbar" hidden>
+  <button id="launcher" title="Comandos (Ctrl + K)" aria-label="Buscar comandos" aria-haspopup="dialog" aria-keyshortcuts="Control+k">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+    <kbd>Ctrl K</kbd>
+  </button>
+  <button id="tools" popovertarget="options" aria-label="Opciones de la terminal" title="Opciones">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.5" stroke-linecap="round" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>
+  </button>
+  <button id="expand" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+  </button>
+  <div popover="auto" id="options">
+    <button data-share>Compartir sección ↗</button>
+    <button data-copy>Copiar enlace</button>
+    <button id="motion" aria-pressed="false">Pausar animaciones</button>
+    <button data-cmd="neofetch">neofetch</button>
+    <button data-cmd="vitals">Rendimiento</button>
+    <button data-cmd="history">Historial</button>
+    <button id="install">Instalar aplicación</button>
+  </div>
+  <dialog id="palette" aria-labelledby="palette-title" data-clarity-mask="true">
+    <h2 id="palette-title">Comandos</h2>
+    <input type="search" id="filter" aria-label="Filtrar comandos" maxlength="50" autocomplete="off" placeholder="Buscar un comando…" autofocus />
+    <div class="command-list">
+      {Object.entries(commands).map(([cmd,detail]) =>
+        <button data-cmd={cmd}><b>{cmd}</b><span>{detail}</span></button>)}
+    </div>
+    <p id="empty" hidden role="status">No hay coincidencias.</p>
+    <button data-close>Cerrar</button>
+  </dialog>
+</div>

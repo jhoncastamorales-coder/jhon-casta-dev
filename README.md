@@ -22,6 +22,13 @@ Abre http://localhost:4321. Para agregar dependencias, usa `pnpm add` y guarda l
 | `pnpm run deploy` | Compila y publica en Workers desde tu equipo |
 | `pnpm run deploy:pages` | Compila y publica en Pages con la configuración alternativa |
 
+## Terminal
+
+- Escribe `help` o abre la paleta con `Ctrl+K`. Usa `Tab` para completar una sugerencia única y las flechas verticales para recorrer comandos anteriores.
+- Usa `history` para volver a ejecutar un comando, `Ctrl+C` para cancelar la entrada y `Ctrl+L` para limpiar la pantalla y el historial.
+- En el menú de la terminal puedes copiar la URL de la sección, pausar animaciones, consultar Core Web Vitals e instalar el portafolio si el navegador ofrece esa opción.
+- La primera visita con conexión prepara la caché para consultar el portafolio sin red. Las métricas se calculan en el dispositivo y se muestran con `vitals`.
+
 ## Cloudflare Workers Builds
 
 Usa `pnpm run build` para compilar y `pnpm wrangler deploy` para publicar los archivos de `dist/`. El nombre del Worker debe coincidir con `name` en `wrangler.json`. Define `SITE_URL` con la URL pública definitiva para el sitemap y las imágenes sociales.

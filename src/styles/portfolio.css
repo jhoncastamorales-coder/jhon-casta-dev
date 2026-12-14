@@ -7,13 +7,14 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 :root {
+  color-scheme: dark;
   --amber: #ffab67;
   --green: #68dfa1;
   --line: #303135;
   --muted: #b1b2ba;
   background: #090a0c;
   color: #faf8f4;
-  font: 16px/1.55 Consolas, 'Liberation Mono', monospace;
+  font: 1rem/1.55 Consolas, 'Liberation Mono', monospace;
 }
 body {
   margin: 0;
@@ -24,6 +25,7 @@ body {
   isolation: isolate;
 }
 main {
+  container-type: inline-size;
   width: min(1090px, 92vw);
   background: #101113;
   border: 1px solid #393a3d;
@@ -38,8 +40,8 @@ header, footer, .lights, .meta, .meta span, nav, a, ul, li, form {
   display: flex;
   align-items: center;
 }
-header, footer { justify-content: space-between; background: #1c1d20; color: var(--muted); font-size: 14px }
-header { height: 51px; border-bottom: 1px solid var(--line); padding: 0 21px; display: grid; grid-template-columns: 1fr auto 1fr }
+header, footer { justify-content: space-between; background: #1c1d20; color: var(--muted); font-size: 0.875rem }
+header { min-height: 51px; border-bottom: 1px solid var(--line); padding: 0 21px; display: grid; grid-template-columns: 1fr auto 1fr }
 header b { margin-right: 7px }
 .lights { gap: 8px }
 i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--green) }
@@ -55,7 +57,7 @@ svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-li
 .screen { padding: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 54px) 26px }
 .prompt { color: var(--green); font-weight: bold; white-space: nowrap }
 em { font-style: normal; color: #eee }
-.line, form { font-size: 17px }
+.line, form { font-size: 1.0625rem }
 .bio { display: grid; grid-template-columns: 1fr 28%; align-items: center; gap: 6%; margin: 16px 14px 36px 0 }
 figure { margin: 0; position: relative; padding: 9px }
 figure::before {
@@ -67,10 +69,10 @@ figure::before {
 }
 img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 40%; display: block }
 h1, h2, h3, p, ul, dd { margin: 0 }
-h1 { font: 800 clamp(46px, 6.2vw, 80px)/1.12 'Manrope Variable', sans-serif; letter-spacing: -.065em }
-h2 { font-size: clamp(21px, 2.3vw, 29px); letter-spacing: -.045em; margin: 6px 0 14px }
-p { color: #c2c3ca; font: 500 17px/1.7 'Manrope Variable', sans-serif; max-width: 74ch }
-.meta { flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: 13px; margin-top: 20px }
+h1 { font: 800 clamp(2.5rem, 1rem + 5.8cqi, 5rem)/1.12 'Manrope Variable', sans-serif; letter-spacing: -.065em }
+h2 { font-size: clamp(1.3125rem, .9rem + 1.4cqi, 1.8125rem); letter-spacing: -.045em; margin: 6px 0 14px }
+p { color: #c2c3ca; font: 500 1.0625rem/1.7 'Manrope Variable', sans-serif; max-width: 74ch }
+.meta { flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: 0.8125rem; margin-top: 20px }
 .meta span, a { gap: 8px }
 .available { color: var(--green) }
 .available i { width: 8px; height: 8px; box-shadow: 0 0 8px #68dfa155 }
@@ -85,20 +87,20 @@ p { color: #c2c3ca; font: 500 17px/1.7 'Manrope Variable', sans-serif; max-width
   .available i { animation: availability-glow 1.6s ease-in-out infinite alternate }
   .cursor { animation: cursor-blink 1s step-end infinite }
 }
-#stack dl { margin: 15px 0 0; font-size: 15px }
+#stack dl { margin: 15px 0 0; font-size: 0.9375rem }
 .primary-stack { display: flex; margin-top: 18px; gap: 12px clamp(12px, 3vw, 36px) }
 #stack dt { color: var(--amber) }
 #stack dt::after { content: '/'; color: var(--muted) }
 ul { list-style: none; gap: 12px 28px; flex-wrap: wrap; padding: 0 }
 li { gap: 8px; font-weight: bold }
 li svg, li span { width: 22px; height: 22px; flex: none }
-li span { font-size: 18px; line-height: 22px }
+li span { font-size: 1.125rem; line-height: 22px }
 form { border-top: 1px dashed #393a3f; margin-top: 28px; padding-top: 20px; gap: 10px }
 #output:not(:has(section:not([hidden]))) ~ form { margin-top: 0; border: 0; padding-top: 0 }
 input { flex: 1; min-width: 0; outline: none; caret-color: var(--amber) }
-input::placeholder { color: #92939e; font-size: 15px }
+input::placeholder { color: #92939e; font-size: 0.9375rem }
 form:focus-within { border-color: var(--amber) }
-form button { color: var(--amber); font-size: 22px; min-width: 40px; min-height: 40px }
+form button { color: var(--amber); font-size: 1.375rem; min-width: 40px; min-height: 40px }
 #help button { min-height: 32px }
 #error:not(:empty) { color: var(--amber); margin-top: 18px }
 footer { border-top: 1px solid var(--line); padding: 12px 24px; flex-wrap: wrap; gap: 12px; background: #18191c }
@@ -110,7 +112,7 @@ a { color: inherit; text-decoration: none; overflow-wrap: anywhere }
 .github-button {
   position: relative;
   overflow: hidden;
-  height: 36px;
+  min-height: 36px;
   padding: 0 16px;
   border-radius: 6px;
   background: #1c1d20;
@@ -143,44 +145,46 @@ a { color: inherit; text-decoration: none; overflow-wrap: anywhere }
   }
 }
 article { margin-top: 20px }
-h3 { font-size: 17px; margin-bottom: 4px }
+h3 { font-size: 1.0625rem; margin-bottom: 4px }
 h3::before { content: '# '; color: var(--amber) }
 dl div { display: grid; grid-template-columns: 14ch 1fr; padding: 6px 0 }
 dt { color: var(--green) }
-@media (max-width: 850px) {
+@container (max-width: 49rem) {
   .bio { margin-right: 0; grid-template-columns: 1fr 31%; gap: 4% }
   ul { gap: 12px 16px }
   nav { gap: 6px 16px }
-  li { font-size: 14px }
+  li { font-size: 0.875rem }
 }
 @media (max-width: 680px) {
   body { padding: 12px 0; align-items: start }
   main { width: calc(100vw - 20px) }
-  header, footer { padding: 10px 14px; font-size: 13px }
+}
+@container (max-width: 40rem) {
+  header, footer { padding: 10px 14px; font-size: 0.8125rem }
   .lights { gap: 4px }
   i { width: 8px; height: 8px }
   .screen { padding: 22px 16px }
-  .line, form { font-size: 14px }
+  .line, form { font-size: 0.875rem }
   .bio { margin: 22px 0 28px; grid-template-columns: 1fr 26%; gap: 0 5px }
   .bio > div { display: contents }
   figure { grid-area: 1 / 2 / 3 / 3; padding: 5px }
-  h1 { font-size: 7.6vw; align-self: end }
-  h2 { font-size: 5vw; margin: 4px 0 }
+  h1 { font-size: clamp(1.42rem, .6rem + 5.5cqi, 3.2rem); align-self: end }
+  h2 { font-size: clamp(1rem, .5rem + 3cqi, 1.75rem); margin: 4px 0 }
   .bio p, .meta { grid-column: 1 / -1; margin-top: 16px }
-  p { font-size: 15px }
+  p { font-size: 0.9375rem }
   #stack dl div { grid-template-columns: 1fr; gap: 8px; padding: 9px 0 }
   ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 6px }
-  li { font-size: clamp(12px, 3.6vw, 14px); gap: 6px }
-  li svg, li span { width: 18px; height: 18px; font-size: 15px; line-height: 18px }
+  li { font-size: clamp(.8125rem, .6rem + 1cqi, .95rem); gap: 6px }
+  li svg, li span { width: 18px; height: 18px; font-size: 0.9375rem; line-height: 18px }
   form { display: grid; grid-template-columns: 1fr auto; gap: 4px }
   label { grid-column: 1 / -1 }
-  input { font-size: 16px; width: 100% }
+  input { font-size: 1rem; width: 100% }
   footer { gap: 6px }
   nav { gap: 4px 14px }
   nav button, footer a { min-height: 36px }
-  dl div { font-size: 14px; grid-template-columns: 13ch 1fr }
+  dl div { font-size: 0.875rem; grid-template-columns: 13ch 1fr }
 }
-#initials { display: grid; place-items: center; aspect-ratio: 1; color: var(--amber); font-size: clamp(24px,5vw,64px) }
+#initials { display: grid; place-items: center; aspect-ratio: 1; color: var(--amber); font-size: clamp(1.6rem, 1rem + 4cqi,4rem) }
 #output > section:not([hidden]) + section:not([hidden]) { margin-top: 32px }
 /* Si el módulo tarda, el pie se muestra al montar los controles.
    Si la descarga falla, los enlaces aparecen igualmente al cabo de un segundo. */
@@ -188,16 +192,16 @@ dt { color: var(--green) }
   main:has(form[hidden]) :is(footer, #privacy) { animation: pending-controls 1s step-end }
 }
 @keyframes pending-controls { from { visibility: hidden } to { visibility: visible } }
-#privacy { padding: 8px 24px; border-top: 1px solid var(--line); font-size: 14px }
+#privacy { padding: 8px 24px; border-top: 1px solid var(--line); font-size: 0.875rem }
 summary { cursor: pointer; color: var(--muted); width: fit-content; padding: 4px 0 }
 summary:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
-#privacy p { font-size: 15px; margin: 8px 0 }
+#privacy p { font-size: 0.9375rem; margin: 8px 0 }
 #choices { display: flex; gap: 12px; margin-top: 12px }
 #choices button { padding: 8px 14px; border: 1px solid var(--muted); border-radius: 6px }
 #choices button[aria-pressed=true] { color: var(--green); border-color: currentColor }
 .document { max-width: 820px }
-.document h1 { font-size: clamp(30px, 5vw, 50px); margin-bottom: 24px }
-.document h2 { font-size: 21px; margin-top: 18px }
+.document h1 { font-size: clamp(1.875rem, 1rem + 3cqi, 3.125rem); margin-bottom: 24px }
+.document h2 { font-size: 1.3125rem; margin-top: 18px }
 .document p { margin-bottom: 14px }
 .document a, #privacy a, #recovery { color: var(--amber); display: inline; text-decoration: underline }
 .document .screen > a { display: block; margin: 18px 0 }

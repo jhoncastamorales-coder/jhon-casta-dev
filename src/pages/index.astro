@@ -1,11 +1,14 @@
 ---
 import fontURL from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/portfolio.css';
+import '../styles/terminal.css';
 import { commands } from '../commands';
 import photo from '../../logo.jpeg';
 import { Image } from 'astro:assets';
 import preview from '../portfolio-preview.jpg';
 import Starfield from '../components/Starfield.astro';
+import Projects from '../components/Projects.astro';
+import Tools from '../components/Tools.astro';
 import {
   siGithub, siAstro, siVuedotjs, siTypescript, siPinia, siVite,
   siNestjs, siSpringboot, siPostgresql, siMariadb, siDocker, siPodman,
@@ -58,6 +61,9 @@ const experience = [
     <meta name="twitter:image" content={previewURL} />
     <meta name="twitter:image:alt" content={previewAlt} />
     <link rel="icon" href="/jc.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta name="theme-color" content="#101113" />
     <link rel="stylesheet" href="/stars.css" />
   </head>
   <body>
@@ -66,12 +72,10 @@ const experience = [
       <header>
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <span><b>&gt;_</b> jhon@portfolio: ~</span>
-        <button id="expand" hidden aria-pressed="false" aria-label="Ampliar terminal" title="Ampliar terminal">
-          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
-        </button>
+        <Tools />
       </header>
       <div class="screen">
-        <div id="output" aria-live="polite">
+        <div id="output" tabindex="-1">
           <section id="perfil">
             <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> whoami</div>
             <div class="bio">
@@ -85,7 +89,7 @@ const experience = [
                 </div>
               </div>
               <figure>
-                <Image src={photo} width={540} format="webp" quality={85} alt="Retrato de Jhon Castaño" loading="eager" fetchpriority="high" />
+                <Image src={photo} width={540} widths={[160,320,540,756]} sizes="(max-width: 680px) 22vw, (max-width: 1160px) 25vw, 255px" format="webp" quality={85} alt="Retrato de Jhon Castaño" loading="eager" fetchpriority="high" />
                 <span id="initials" hidden aria-hidden="true">JC</span>
               </figure>
             </div>
@@ -121,32 +125,76 @@ const experience = [
               ))}
             </dl>
           </section>
+          <Projects />
           <section id="experiencia">
             <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> cat experiencia.md</div>
             <h2>Experiencia</h2>
             <p>Antes de elegir una arquitectura, busco entender el problema y qué tendrá que cambiar con el tiempo. Me interesan especialmente los productos SaaS y la infraestructura en la nube.</p>
             {experience.map(([heading, body]) => <article><h3>{heading}</h3><p>{body}</p></article>)}
           </section>
+          <section id="contact">
+            <h2>Contacto</h2>
+            <p>Estoy en Santa Marta, Colombia, y disponible para trabajar en remoto. Puedes encontrarme en GitHub.</p>
+            <div class="actions">
+              <a href={github} rel="noreferrer">@jhoncastamorales-coder ↗</a>
+              <button data-copy={github} hidden>Copiar perfil</button>
+              <button data-share hidden>Compartir contacto</button>
+            </div>
+          </section>
+          <section id="neofetch" hidden>
+            <h2>neofetch</h2>
+            <div class="fetch">
+              <pre aria-hidden="true">{'     ██  ██████\n     ██ ██     \n     ██ ██     \n██   ██ ██     \n █████   ██████'}</pre>
+              <dl>
+                <div><dt>Usuario</dt><dd>Jhon Castaño</dd></div>
+                <div><dt>Rol</dt><dd>Backend Developer</dd></div>
+                <div><dt>Ubicación</dt><dd>Santa Marta, CO</dd></div>
+                <div><dt>Stack</dt><dd>NestJS · TypeScript · MariaDB</dd></div>
+                <div><dt>Interfaz</dt><dd>Astro · Terminal web</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section id="vitals" hidden>
+            <h2>Rendimiento de esta visita</h2>
+            <p>Mediciones locales de tu navegador. Algunas aparecen al interactuar o al ocultar la pestaña. El guion indica que aún no hay datos disponibles.</p>
+            <dl>
+              <div><dt>LCP</dt><dd>Carga del contenido principal · <b id="metric-LCP">—</b></dd></div>
+              <div><dt>INP</dt><dd>Respuesta a interacciones · <b id="metric-INP">—</b></dd></div>
+              <div><dt>CLS</dt><dd>Desplazamiento visual · <b id="metric-CLS">—</b></dd></div>
+            </dl>
+          </section>
           <section id="help" hidden>
             <h2>Comandos disponibles</h2>
             <dl>
               {Object.entries(commands).map(([cmd, detail]) => <div><dt><button data-cmd={cmd}>{cmd}</button></dt><dd>{detail}</dd></div>)}
             </dl>
-            <p>Usa ↑ y ↓ para recorrer el historial. Pulsa Tab para completar un comando y Enter para ejecutarlo.</p>
+            <p>↑ y ↓ recorren el historial. Tab completa, Enter ejecuta y Esc vuelve al perfil. Ctrl + K busca comandos, Ctrl + L limpia la terminal y Ctrl + C cancela la entrada si no hay texto seleccionado. Los atajos se aplican dentro de la terminal.</p>
+          </section>
+          <section id="history" hidden data-clarity-mask="true">
+            <h2>Historial de esta sesión</h2>
+            <p id="history-empty">Todavía no hay comandos en el historial.</p>
+            <ol id="history-list" class="command-list"></ol>
           </section>
           <section id="github" hidden><a href={github}>{github} ↗</a></section>
         </div>
+        <div id="notice" role="status" aria-atomic="true"></div>
+        <a id="manual-copy" hidden></a>
         <div id="error" role="status"></div>
         <a id="recovery" href="/" hidden>Reiniciar la terminal</a>
         <form hidden data-clarity-mask="true">
           <label for="command" class="prompt">jhon@portfolio<em>:<b>~</b>$</em></label>
-          <input id="command" aria-label="Comando" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Escribe 'help' para empezar" />
+          <div class="editor">
+            <input id="command" aria-label="Comando" aria-describedby="hint" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Escribe 'help' para empezar" />
+            <span aria-hidden="true" class="block"></span>
+          </div>
           <button aria-label="Ejecutar comando" title="Ejecutar comando">↵</button>
+          <div id="suggestions" hidden></div>
+          <span class="sr-only" id="hint" aria-live="polite"></span>
         </form>
       </div>
       <footer>
         <nav aria-label="Comandos rápidos" hidden>
-          {Object.keys(commands).filter(cmd => cmd !== 'github').map(cmd => <button data-cmd={cmd}>{cmd}</button>)}
+          {['whoami','stack','projects','experiencia','contact','help','clear'].map(cmd => <button data-cmd={cmd}>{cmd}</button>)}
         </nav>
         <a class="github-button" href={github}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={siGithub.path}/></svg>
@@ -171,6 +219,7 @@ const experience = [
       import '../recovery';
       import '../terminal';
       import '../privacy';
+      import '../features';
     </script>
   </body>
 </html>
