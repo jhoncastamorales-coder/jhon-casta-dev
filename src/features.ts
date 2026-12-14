@@ -42,11 +42,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-dialog]').forEach(button => 
   button.onclick = () => modal.showModal();
 });
 const publicLink = () => location.origin + location.pathname + location.hash;
-async function copy(text: string) {
+async function copy(text: string, message: string) {
+  const route = location.href;
   try {
     await navigator.clipboard.writeText(text);
-    say('Enlace copiado.');
+    if (location.href === route) say(message);
   } catch {
+    if (location.href !== route) return;
     say('Selecciona este enlace para copiarlo.');
     manual.href = manual.textContent = text;
     manual.hidden = false;
@@ -66,7 +68,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy],[data-share]').forEach
         if (err instanceof DOMException && err.name === 'AbortError') return;
       }
     }
-    await copy(url);
+    const message = button.dataset.copy ? 'Enlace de GitHub copiado.'
+      : location.hash === '#contact' ? 'Enlace de Contacto copiado.' : 'Enlace de la sección copiado.';
+    await copy(url, message);
   };
 });
 

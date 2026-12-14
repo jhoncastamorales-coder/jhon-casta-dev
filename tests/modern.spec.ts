@@ -43,7 +43,37 @@ test('Paleta de comandos, sugerencias y atajos', async ({page}) => {
   await cmd.press('Control+l');
   await expect(page.locator('#output section:visible')).toHaveCount(0);
   await cmd.press('ArrowUp');
+  await expect(cmd).toHaveValue('neofetch');
+  await cmd.fill('history');
+  await cmd.press('Enter');
+  await page.locator('#erase-history summary').click();
+  await page.locator('#confirm-erase').click();
+  await expect(page.locator('#history-empty')).toBeVisible();
+  await cmd.press('ArrowUp');
   await expect(cmd).toHaveValue('');
+});
+
+test('Navegación accesible, alias y confirmación de copia', async ({page,context}) => {
+  await context.grantPermissions(['clipboard-write']);
+  await page.goto('/');
+  await page.locator('nav [data-cmd=projects]').click();
+  await expect(page.locator('#projects > h2')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#projects a[href="#experiencia"]')).toBeFocused();
+  const input = page.locator('#command');
+  await input.fill('proy');
+  await input.press('Tab');
+  await expect(input).toHaveValue('proyectos');
+  await input.press('Enter');
+  await input.press('Alt+ArrowDown');
+  await expect(page.locator('#projects > h2')).toBeFocused();
+  await page.locator('#projects a[href="#contact"]').click();
+  await expect(page.locator('.github-button')).toBeHidden();
+  await page.locator('#contact [data-copy]').click();
+  await expect(page.locator('#notice')).toContainText('GitHub');
+  await page.locator('nav [data-cmd=whoami]').click();
+  await expect(page.locator('#notice')).toBeEmpty();
+  await expect(page.locator('.github-button')).toBeVisible();
 });
 
 test('Opciones, movimiento y enlaces compartidos', async ({page,baseURL}) => {

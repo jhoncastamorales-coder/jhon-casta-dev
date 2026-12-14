@@ -79,6 +79,7 @@ dialog h2 { margin-top: 0 }
 [data-close] { color: var(--amber); padding-inline: .8rem }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap: 1rem }
 .project-grid article {
+  margin-top: 0;
   border: 1px solid #393a3d;
   background: #17181a;
   border-radius: .65rem;
@@ -87,6 +88,12 @@ dialog h2 { margin-top: 0 }
   flex-direction: column;
 }
 .project-grid small { color: var(--green) }
+.production-link { margin-bottom: 1.25rem }
+.production-link a, #contact .actions a, #error-help, #erase-history button { color: var(--green); text-decoration: underline; text-underline-offset: .2em }
+#error-help, #erase-history button { min-height: 44px }
+#erase-history summary { color: var(--amber) }
+#output :is(h1,h2):focus-visible { outline: 2px solid var(--amber); outline-offset: 4px }
+#perfil .line a:hover { text-decoration: underline }
 .project-grid h3 { margin: .75rem 0; font-size: 1.25rem }
 .project-grid article > p { flex-grow: 1 }
 .actions { margin-top: 1.25rem }
@@ -142,6 +149,11 @@ body.paused .cursor, body.paused .block { animation: none !important }
   .command-list span { text-align: left }
 }
 @container (max-width: 28rem) {
+  footer nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .5rem }
+  footer nav button { text-align: left }
+  .project-grid article { padding: 1rem }
+  .project-grid h3 { margin: .5rem 0 }
+  #projects .actions { margin-top: .75rem }
   .lights, header > span b { display: none }
   header { grid-template-columns: 1fr auto; padding: .25rem .625rem }
   header > span { justify-self: start; overflow-wrap: anywhere }

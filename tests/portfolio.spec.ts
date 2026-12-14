@@ -32,7 +32,11 @@ for (const width of [320, 390, 768, 1366]) {
     await expect(page.locator('form')).toBeVisible();
     await expect(page.locator('li:visible')).toHaveText(['NestJS','TypeScript','MariaDB']);
     for (const cmd of ['stack','experiencia','help','clear','whoami']) {
-      await page.locator('nav [data-cmd=' + cmd + ']').click();
+      if (cmd === 'stack') await page.locator('#perfil a[href="#stack"]').click();
+      else if (cmd === 'help' || cmd === 'clear') {
+        await page.locator('#command').fill(cmd);
+        await page.locator('#command').press('Enter');
+      } else await page.locator('nav [data-cmd=' + cmd + ']').click();
       const visible = page.locator('#output section:visible');
       if (cmd === 'clear') await expect(visible).toHaveCount(0);
       else await expect(visible).toHaveAttribute('id', cmd === 'whoami' ? 'perfil' : cmd);
@@ -53,6 +57,8 @@ test('Comandos, Unicode, autocompletado, historial y borrado', async ({page}) =>
   await run('ＳＴＡＣＫ');
   await expect(page.locator('#stack li')).toHaveCount(15);
   await run('texto desconocido');
+  await expect(input).toHaveValue('texto desconocido');
+  await expect(page.locator('#error-help')).toBeVisible();
   await expect(page.locator('#error')).toContainText('desconocido');
   await input.press('ArrowUp');
   await expect(input).toHaveValue('stack');
@@ -63,7 +69,7 @@ test('Comandos, Unicode, autocompletado, historial y borrado', async ({page}) =>
   await expect(page.locator('#github a')).toHaveAttribute('href','https://github.com/jhoncastamorales-coder');
   await run('clear');
   await input.press('ArrowUp');
-  await expect(input).toHaveValue('');
+  await expect(input).toHaveValue('github');
   await input.press('Escape');
   await expect(page.locator('#perfil')).toBeVisible();
 });
@@ -112,7 +118,7 @@ test('El historial se limita a 50 comandos y no persiste al recargar', async ({p
 
 test('Recuperación sin mostrar información interna', async ({page}) => {
   await page.goto('/');
-  await page.locator('nav [data-cmd=clear]').click();
+  await page.locator('#command').press('Control+l');
   await page.evaluate(() => {
     window.dispatchEvent(new PromiseRejectionEvent('unhandledrejection', {
       promise: Promise.resolve(), reason: 'detalle privado de prueba'
@@ -146,32 +152,36 @@ test('Retrato no disponible', async ({page}) => {
   await expect(page.locator('#initials')).toBeVisible();
 });
 
-for (const blocked of [false, true]) {
-  test('Consentimiento con Clarity ' + (blocked ? 'bloqueado' : 'simulado'), async ({page,baseURL}) => {
-    let tags = 0;
-    await page.route('**/*', async route => {
-      const url = new URL(route.request().url());
-      if (url.origin === site) {
-        const response = await page.request.get(baseURL + url.pathname);
-        return route.fulfill({response});
-      }
-      expect(url.href).toBe('https://www.clarity.ms/tag/zt4izudtgx');
-      tags++;
-      return blocked ? route.abort('blockedbyclient') : route.fulfill({ contentType:'application/javascript',body:'/* stub */' });
+test.describe('Analítica en el dominio simulado', () => {
+  // El registro del worker escapa a page.route. Su caché se verifica en modern.spec.ts.
+  test.use({ serviceWorkers: 'block' });
+  for (const blocked of [false, true]) {
+    test('Consentimiento con Clarity ' + (blocked ? 'bloqueado' : 'simulado'), async ({page,baseURL}) => {
+      let tags = 0;
+      await page.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.origin === site) {
+          const response = await page.request.get(baseURL + url.pathname);
+          return route.fulfill({response});
+        }
+        expect(url.href).toBe('https://www.clarity.ms/tag/zt4izudtgx');
+        tags++;
+        return blocked ? route.abort('blockedbyclient') : route.fulfill({ contentType:'application/javascript',body:'/* stub */' });
+      });
+      await page.goto(site + '/#privacy');
+      await page.locator('[data-choice=no]').click();
+      await page.reload();
+      expect(tags).toBe(0);
+      await page.locator('[data-choice=yes]').click();
+      await expect.poll(()=>tags).toBe(1);
+      const queued = await page.evaluate(() => Reflect.get(window, 'clarity').q);
+      expect(queued).toEqual([['consentv2', {ad_Storage:'denied', analytics_Storage:'granted'}]]);
+      await expect(page.locator('form')).toHaveAttribute('data-clarity-mask','true');
+      await page.locator('#perfil a[href="#stack"]').click();
+      await expect(page.locator('#stack')).toBeVisible();
+      await Promise.all([page.waitForEvent('load'),page.locator('[data-choice=no]').click()]);
+      await expect(page.locator('#clarity-tag')).toHaveCount(0);
+      expect(tags).toBe(1);
     });
-    await page.goto(site + '/#privacy');
-    await page.locator('[data-choice=no]').click();
-    await page.reload();
-    expect(tags).toBe(0);
-    await page.locator('[data-choice=yes]').click();
-    await expect.poll(()=>tags).toBe(1);
-    const queued = await page.evaluate(() => Reflect.get(window, 'clarity').q);
-    expect(queued).toEqual([['consentv2', {ad_Storage:'denied', analytics_Storage:'granted'}]]);
-    await expect(page.locator('form')).toHaveAttribute('data-clarity-mask','true');
-    await page.locator('nav [data-cmd=stack]').click();
-    await expect(page.locator('#stack')).toBeVisible();
-    await Promise.all([page.waitForEvent('load'),page.locator('[data-choice=no]').click()]);
-    await expect(page.locator('#clarity-tag')).toHaveCount(0);
-    expect(tags).toBe(1);
-  });
-}
+  }
+});

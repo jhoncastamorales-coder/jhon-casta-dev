@@ -93,7 +93,7 @@ const experience = [
                 <span id="initials" hidden aria-hidden="true">JC</span>
               </figure>
             </div>
-            <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> ls <b>./stack/principal</b></div>
+            <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> ls <a href="#stack" aria-label="Ver stack completo"><b>./stack</b> →</a></div>
             <ul class="primary-stack" aria-label="Stack principal">
               {primaryStack.map(tool => (
                 <li>
@@ -137,8 +137,8 @@ const experience = [
             <p>Estoy en Santa Marta, Colombia, y disponible para trabajar en remoto. Puedes encontrarme en GitHub.</p>
             <div class="actions">
               <a href={github} rel="noreferrer">@jhoncastamorales-coder ↗</a>
-              <button data-copy={github} hidden>Copiar perfil</button>
-              <button data-share hidden>Compartir contacto</button>
+              <button data-copy={github} hidden>Copiar GitHub</button>
+              <button data-share hidden>Compartir sección</button>
             </div>
           </section>
           <section id="neofetch" hidden>
@@ -168,11 +168,17 @@ const experience = [
             <dl>
               {Object.entries(commands).map(([cmd, detail]) => <div><dt><button data-cmd={cmd}>{cmd}</button></dt><dd>{detail}</dd></div>)}
             </dl>
-            <p>↑ y ↓ recorren el historial. Tab completa, Enter ejecuta y Esc vuelve al perfil. Ctrl + K busca comandos, Ctrl + L limpia la terminal y Ctrl + C cancela la entrada si no hay texto seleccionado. Los atajos se aplican dentro de la terminal.</p>
+            <p>Ctrl + K abre el buscador de comandos desde cualquier sección.</p>
+            <p>En el campo de comandos, ↑ y ↓ recorren el historial, Tab completa una sugerencia única y Enter ejecuta el comando. Alt + ↓ lleva al resultado y Esc vuelve al perfil.</p>
+            <p>En ese campo, Ctrl + L limpia la pantalla y Ctrl + C cancela la entrada si no hay texto seleccionado. Para borrar los comandos guardados, abre Historial.</p>
           </section>
           <section id="history" hidden data-clarity-mask="true">
             <h2>Historial de esta sesión</h2>
             <p id="history-empty">Todavía no hay comandos en el historial.</p>
+            <details id="erase-history" hidden>
+              <summary>Borrar historial</summary>
+              <button id="confirm-erase">Confirmar borrado de todos los comandos</button>
+            </details>
             <ol id="history-list" class="command-list"></ol>
           </section>
           <section id="github" hidden><a href={github}>{github} ↗</a></section>
@@ -180,11 +186,12 @@ const experience = [
         <div id="notice" role="status" aria-atomic="true"></div>
         <a id="manual-copy" hidden></a>
         <div id="error" role="status"></div>
+        <button id="error-help" data-cmd="help" hidden>Ver comandos disponibles →</button>
         <a id="recovery" href="/" hidden>Reiniciar la terminal</a>
         <form hidden data-clarity-mask="true">
           <label for="command" class="prompt">jhon@portfolio<em>:<b>~</b>$</em></label>
           <div class="editor">
-            <input id="command" aria-label="Comando" aria-describedby="hint" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Escribe 'help' para empezar" />
+            <input id="command" aria-label="Comando" aria-describedby="hint" aria-keyshortcuts="Alt+ArrowDown" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Escribe un comando" />
             <span aria-hidden="true" class="block"></span>
           </div>
           <button aria-label="Ejecutar comando" title="Ejecutar comando">↵</button>
@@ -194,7 +201,7 @@ const experience = [
       </div>
       <footer>
         <nav aria-label="Comandos rápidos" hidden>
-          {['whoami','stack','projects','experiencia','contact','help','clear'].map(cmd => <button data-cmd={cmd}>{cmd}</button>)}
+          {Object.entries({whoami:'Perfil',projects:'Proyectos',experiencia:'Experiencia',contact:'Contacto'}).map(([cmd,label]) => <button data-cmd={cmd}>{label}</button>)}
         </nav>
         <a class="github-button" href={github}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={siGithub.path}/></svg>

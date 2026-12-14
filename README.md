@@ -25,7 +25,7 @@ Abre http://localhost:4321. Para agregar dependencias, usa `pnpm add` y guarda l
 ## Terminal
 
 - Escribe `help` o abre la paleta con `Ctrl+K`. Usa `Tab` para completar una sugerencia única y las flechas verticales para recorrer comandos anteriores.
-- Usa `history` para volver a ejecutar un comando, `Ctrl+C` para cancelar la entrada y `Ctrl+L` para limpiar la pantalla y el historial.
+- En la entrada, usa `Ctrl+C` para cancelar, `Ctrl+L` para limpiar la pantalla y `Alt+↓` para ir al resultado. En `history` puedes repetir un comando o confirmar el borrado del historial.
 - En el menú de la terminal puedes copiar la URL de la sección, pausar animaciones, consultar Core Web Vitals e instalar el portafolio si el navegador ofrece esa opción.
 - La primera visita con conexión prepara la caché para consultar el portafolio sin red. Las métricas se calculan en el dispositivo y se muestran con `vitals`.
 

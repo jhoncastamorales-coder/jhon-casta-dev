@@ -4,20 +4,21 @@ const projects = [
     id: 'little-star-download',
     title: 'Little Star',
     tech: 'Kotlin · Android',
-    summary: 'Guarda videos y música en tu teléfono desde un enlace.',
+    summary: 'Permite elegir la calidad y descargar videos o música directamente en Android.',
     detail: 'La aplicación muestra una vista previa y las calidades disponibles antes de descargar. El proceso se realiza en el dispositivo, sin enviar el enlace a un servidor intermediario.',
   },
   {
     id: 'jhon-casta-dev',
     title: 'Terminal personal',
     tech: 'Astro · TypeScript · Cloudflare',
-    summary: 'Explora mi perfil con comandos, atajos de teclado y enlaces directos.',
+    summary: 'Astro genera el sitio estático y el navegador ejecuta los comandos incluso sin conexión.',
     detail: 'Astro genera el sitio estático. La terminal interpreta los comandos en el navegador y permite volver a las secciones sin conexión. Playwright comprueba la navegación, la accesibilidad y el consentimiento.',
   },
 ];
 ---
 <section id="projects" aria-label="Proyectos">
   <h2>Proyectos</h2>
+  <p class="production-link">En producción administro servidores VPS y bases de datos relacionales. <a href="#experiencia">Ver experiencia backend →</a></p>
   <div class="project-grid">
     {projects.map(project => (
       <article>
@@ -39,4 +40,5 @@ const projects = [
       </article>
     ))}
   </div>
+  <div class="actions"><a href="#contact">Contacto →</a></div>
 </section>

@@ -1,4 +1,4 @@
-import { commands, parseCommand, type Command } from './commands';
+import { commands, parseCommand, suggestCommands, type Command } from './commands';
 
 function mountTerminal() {
   const form = document.querySelector('form');
@@ -18,7 +18,9 @@ function mountTerminal() {
 
   const history: Command[] = [];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const names = Object.keys(commands);
+  const erase = document.querySelector<HTMLDetailsElement>('#erase-history')!;
+  const errorHelp = document.querySelector<HTMLButtonElement>('#error-help')!;
+  const githubLink = document.querySelector<HTMLAnchorElement>('.github-button')!;
   const entries = Array.from(palette.querySelectorAll<HTMLButtonElement>('[data-cmd]'));
   const options = document.getElementById('options');
   const motion = () => !reduced.matches && !document.body.classList.contains('paused');
@@ -39,8 +41,9 @@ function mountTerminal() {
   };
   const showMatches = () => {
     syncCaret();
-    const term = input.value.trimStart().toLowerCase().replace(/^\.\//, '');
-    matches = term ? names.filter(name => name.startsWith(term) && name !== term) : [];
+    errorHelp.hidden = true;
+    error.textContent = '';
+    matches = suggestCommands(input.value);
     suggestions.replaceChildren(...matches.map(cmd => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -49,7 +52,7 @@ function mountTerminal() {
       return button;
     }));
     suggestions.hidden = !matches.length;
-    hint.textContent = matches.length ? 'Sugerencias: ' + matches.join(', ') + '. Tab para completar.' : '';
+    hint.textContent = matches.length ? 'Sugerencias: ' + matches.join(', ') + (matches.length === 1 ? '. Tab para completar.' : '') : '';
   };
   const reset = () => {
     input.value = '';
@@ -57,9 +60,19 @@ function mountTerminal() {
     error.textContent = '';
     showMatches();
   };
-  const render = (cmd: Command, animate: boolean, focus = false) => {
+  const focusResult = () => {
+    const heading = output.querySelector<HTMLElement>('section:not([hidden]) :is(h1,h2)') ?? output;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    window.scrollTo(0,0);
+  };
+  const render = (cmd: Command, animate: boolean, focus = false, typed = false) => {
     const target = cmd === 'whoami' ? 'perfil' : cmd;
     const update = () => {
+      document.getElementById('notice')?.replaceChildren();
+      document.getElementById('manual-copy')?.setAttribute('hidden','');
+      githubLink.hidden = cmd === 'contact' || cmd === 'github';
+      erase.open = false;
       output.querySelectorAll('section').forEach(section => {
         section.hidden = section.id !== target;
       });
@@ -67,6 +80,7 @@ function mountTerminal() {
         button.setAttribute('aria-pressed', String(button.dataset.cmd === cmd)));
       const visible = output.querySelector<HTMLElement>('section:not([hidden])');
       if (cmd === 'history') {
+        erase.hidden = !history.length;
         historyEmpty.hidden = history.length > 0;
         historyList.replaceChildren(...history.toReversed().map(name => {
           const item = document.createElement('li');
@@ -90,10 +104,9 @@ function mountTerminal() {
           {duration: 280, easing:'steps(28, end)'});
       }
       if (focus) {
-        const keyboard = matchMedia('(pointer: fine)').matches;
-        if (keyboard || !visible) input.focus({preventScroll:true});
-        else output.focus({preventScroll:true});
-        hint.textContent = commands[cmd];
+        if (!visible || (typed && matchMedia('(pointer: fine)').matches)) input.focus({preventScroll:true});
+        else focusResult();
+        hint.textContent = commands[cmd] + (visible && typed ? '. Alt + flecha abajo para ir al resultado.' : '');
       }
       if (location.hash !== '#privacy') window.scrollTo(0,0);
     };
@@ -107,19 +120,23 @@ function mountTerminal() {
     } else update();
   };
 
-  const run = (raw: string) => {
-    const cmd = parseCommand(raw);
+  document.getElementById('confirm-erase')?.addEventListener('click', () => {
+    history.length = 0;
     reset();
+    render('history', false, true);
+    error.textContent = 'Historial borrado.';
+  });
+  const run = (raw: string, typed = false) => {
+    const cmd = parseCommand(raw);
     if (!cmd) {
-      error.textContent = 'Comando desconocido. Escribe help para ver las opciones.';
+      error.textContent = 'Comando desconocido. Corrige el texto o consulta la ayuda.';
+      errorHelp.hidden = false;
       input.focus();
+      input.select();
       return;
     }
-    if (cmd === 'clear') {
-      history.length = 0;
-      historyList.replaceChildren();
-      error.textContent = 'Historial borrado.';
-    } else if (cmd !== 'history' && history.at(-1) !== cmd) {
+    reset();
+    if (cmd !== 'clear' && cmd !== 'history' && history.at(-1) !== cmd) {
       history.push(cmd);
       if (history.length > 50) history.shift();
     }
@@ -128,7 +145,7 @@ function mountTerminal() {
     if (location.hash !== hash || window.history.state?.cmd !== cmd) {
       window.history.pushState({cmd}, '', location.pathname + location.search + hash);
     }
-    render(cmd, true, true);
+    render(cmd, true, true, typed);
   };
 
   const readRoute = (focus: boolean) => {
@@ -175,7 +192,7 @@ function mountTerminal() {
       run(button.dataset.cmd);
     }
   });
-  form.onsubmit = event => { event.preventDefault(); run(input.value); };
+  form.onsubmit = event => { event.preventDefault(); run(input.value, true); };
   input.oninput = showMatches;
   for (const event of ['focus', 'keyup', 'click', 'select', 'scroll']) {
     input.addEventListener(event, syncCaret);
@@ -190,6 +207,11 @@ function mountTerminal() {
   input.onkeydown = event => {
     if (event.isComposing) return;
     const key = event.key.toLowerCase();
+    if (event.altKey && event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (current && current !== 'clear') focusResult();
+      return;
+    }
     if (event.ctrlKey && key === 'l') {
       event.preventDefault();
       if (!event.repeat) run('clear');
