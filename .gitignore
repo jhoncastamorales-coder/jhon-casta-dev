@@ -214,3 +214,9 @@ dist
 playwright-report/
 test-results/
 .lighthouseci/
+
+# Local Codex skills, hooks and Impeccable context
+/.agents/
+/.codex/
+/.impeccable/
+/PRODUCT.md
