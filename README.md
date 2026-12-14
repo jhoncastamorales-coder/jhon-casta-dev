@@ -1,6 +1,6 @@
 ﻿# Jhon Castaño · Portafolio
 
-Sitio estático construido con Astro para Cloudflare Pages. Usa Node.js 22 o superior y pnpm 12.18.0.
+Sitio estático construido con Astro para Cloudflare Workers Static Assets. Usa Node.js 22 o superior y pnpm 12.18.0.
 
 ## Desarrollo local
 
@@ -16,8 +16,11 @@ Abre http://localhost:4321. Para agregar dependencias, usa `pnpm add` y guarda l
 | `pnpm check` | Compila y comprueba los tipos |
 | `pnpm build` | Genera el sitio en `dist/` |
 | `pnpm preview` | Compila y sirve una vista previa local |
-| `pnpm deploy` | Compila y publica en Cloudflare Pages con Wrangler |
+| `pnpm run deploy` | Compila y publica en Workers desde tu equipo |
+| `pnpm run deploy:pages` | Compila y publica en Pages con la configuración alternativa |
 
-## Cloudflare Pages
+## Cloudflare Workers Builds
 
-Usa `pnpm build` como comando de compilación y `dist` como directorio de salida. Define `SITE_URL` con la URL pública definitiva para el sitemap y las imágenes sociales.
+Usa `pnpm run build` para compilar y `pnpm wrangler deploy` para publicar los archivos de `dist/`. El nombre del Worker debe coincidir con `name` en `wrangler.json`. Define `SITE_URL` con la URL pública definitiva para el sitemap y las imágenes sociales.
+
+Para validar la configuración sin publicar, ejecuta `pnpm run build` y luego `pnpm wrangler deploy --dry-run`.

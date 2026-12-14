@@ -29,7 +29,8 @@
 		"astro": "astro",
 		"build": "astro build",
 		"check": "astro build && tsc --noEmit",
-		"deploy": "astro build && wrangler pages deploy",
+		"deploy": "astro build && wrangler deploy",
+		"deploy:pages": "astro build && cd cloudflare-pages && wrangler pages deploy ../dist --project-name jhon-casta-dev",
 		"dev": "astro dev",
 		"preview": "astro build && astro preview"
 	},

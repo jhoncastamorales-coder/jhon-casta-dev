@@ -1,5 +1,7 @@
 {
-  "name": "jhon-casta-dev",
-  "pages_build_output_dir": "./dist",
+  "name": "landing-jhon-casta",
+  "assets": {
+    "directory": "./dist"
+  },
   "compatibility_date": "2025-10-08"
 }
