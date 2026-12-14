@@ -1,0 +1,26 @@
+---
+import '../styles/portfolio.css';
+import Starfield from '../components/Starfield.astro';
+interface Props { title: string }
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{Astro.props.title} | Jhon Castaño</title>
+    <link rel="icon" href="/jc.svg" />
+    <link rel="stylesheet" href="/stars.css" />
+  </head>
+  <body>
+    <Starfield />
+    <main class="document">
+      <header><span class="prompt">jhon@portfolio:~$</span></header>
+      <div class="screen">
+        <h1>{Astro.props.title}</h1>
+        <slot />
+        <a href="/">← Volver al portafolio</a>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,7 +1,9 @@
 ---
-import '@fontsource-variable/manrope/index.css';
+import fontURL from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/portfolio.css';
+import { commands } from '../commands';
 import photo from '../../logo.jpeg';
+import { Image } from 'astro:assets';
 import preview from '../portfolio-preview.jpg';
 import Starfield from '../components/Starfield.astro';
 import {
@@ -36,6 +38,7 @@ const experience = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fontURL} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -46,8 +49,8 @@ const experience = [
     <meta property="og:description" content={description} />
     <meta property="og:image" content={previewURL} />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content={preview.width} />
-    <meta property="og:image:height" content={preview.height} />
+    <meta property="og:image:width" content={String(preview.width)} />
+    <meta property="og:image:height" content={String(preview.height)} />
     <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -63,7 +66,7 @@ const experience = [
       <header>
         <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
         <span><b>&gt;_</b> jhon@portfolio: ~</span>
-        <button id="expand" aria-pressed="false" aria-label="Ampliar terminal" title="Ampliar terminal">
+        <button id="expand" hidden aria-pressed="false" aria-label="Ampliar terminal" title="Ampliar terminal">
           <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
         </button>
       </header>
@@ -81,7 +84,10 @@ const experience = [
                   <span class="available"><i></i>Disponible para trabajo remoto</span>
                 </div>
               </div>
-              <figure><img src={photo.src} width={photo.width} height={photo.height} alt="Retrato de Jhon Castaño" fetchpriority="high" /></figure>
+              <figure>
+                <Image src={photo} width={540} format="webp" quality={85} alt="Retrato de Jhon Castaño" loading="eager" fetchpriority="high" />
+                <span id="initials" hidden aria-hidden="true">JC</span>
+              </figure>
             </div>
             <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> ls <b>./stack/principal</b></div>
             <ul class="primary-stack" aria-label="Stack principal">
@@ -93,7 +99,7 @@ const experience = [
               ))}
             </ul>
           </section>
-          <section id="stack" aria-label="Stack completo" hidden>
+          <section id="stack" aria-label="Stack completo">
             <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> ls <b>./stack</b></div>
             <dl>
               {stack.map(({ category, tools }) => (
@@ -124,16 +130,14 @@ const experience = [
           <section id="help" hidden>
             <h2>Comandos disponibles</h2>
             <dl>
-              {[
-                ['whoami','Perfil y stack principal'], ['stack','Stack completo'], ['experiencia','Experiencia y enfoque técnico'],
-                ['github','Enlace a mi perfil'], ['clear','Limpiar terminal'], ['help','Mostrar esta ayuda']
-              ].map(([cmd, detail]) => <div><dt><button data-cmd={cmd}>{cmd}</button></dt><dd>{detail}</dd></div>)}
+              {Object.entries(commands).map(([cmd, detail]) => <div><dt><button data-cmd={cmd}>{cmd}</button></dt><dd>{detail}</dd></div>)}
             </dl>
             <p>Usa ↑ y ↓ para recorrer el historial. Pulsa Tab para completar un comando y Enter para ejecutarlo.</p>
           </section>
           <section id="github" hidden><a href={github}>{github} ↗</a></section>
         </div>
         <div id="error" role="status"></div>
+        <a id="recovery" href="/" hidden>Reiniciar la terminal</a>
         <form hidden data-clarity-mask="true">
           <label for="command" class="prompt">jhon@portfolio<em>:<b>~</b>$</em></label>
           <input id="command" aria-label="Comando" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="Escribe 'help' para empezar" />
@@ -142,7 +146,7 @@ const experience = [
       </div>
       <footer>
         <nav aria-label="Comandos rápidos" hidden>
-          {['whoami','stack','experiencia','help','clear'].map(cmd => <button data-cmd={cmd}>{cmd}</button>)}
+          {Object.keys(commands).filter(cmd => cmd !== 'github').map(cmd => <button data-cmd={cmd}>{cmd}</button>)}
         </nav>
         <a class="github-button" href={github}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={siGithub.path}/></svg>
@@ -152,22 +156,21 @@ const experience = [
           </svg>
         </a>
       </footer>
+      <details id="privacy" data-clarity-mask="true">
+        <summary>Privacidad y analítica</summary>
+        <p>Si aceptas, Microsoft Clarity usará cookies y grabaciones de sesión para analizar la navegación. El campo de comandos está enmascarado. Puedes cambiar tu decisión aquí.</p>
+        <a href="/privacidad/">Leer la política de privacidad ↗</a>
+        <div id="choices" hidden>
+          <button data-choice="yes">Aceptar</button>
+          <button data-choice="no">Rechazar</button>
+        </div>
+        <p id="analytics-status" role="status">Analítica desactivada.</p>
+      </details>
     </main>
     <script>
+      import '../recovery';
       import '../terminal';
-
-      if (import.meta.env.PROD && location.origin === import.meta.env.SITE?.replace(/\/$/, '')) {
-        // Clarity necesita la cola antes de cargar la etiqueta asíncrona.
-        const client = window as Window & { clarity?: ((...args: unknown[]) => void) & { q?: unknown[][] } };
-        if (!client.clarity) {
-          const queue: unknown[][] = [];
-          client.clarity = Object.assign((...args: unknown[]) => { queue.push(args); }, { q: queue });
-        }
-        const tag = document.createElement('script');
-        tag.async = true;
-        tag.src = 'https://www.clarity.ms/tag/zt4izudtgx';
-        document.head.append(tag);
-      }
+      import '../privacy';
     </script>
   </body>
 </html>
