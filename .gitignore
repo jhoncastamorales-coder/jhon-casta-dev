@@ -204,3 +204,13 @@ dist
 
 ### Astro ###
 .astro/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql
+*.bak
+.npmrc
+playwright-report/
+test-results/
+.lighthouseci/
