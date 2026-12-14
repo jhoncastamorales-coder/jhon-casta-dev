@@ -1,0 +1,22 @@
+name: Disponibilidad del portafolio
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verificar la portada y cabeceras públicas
+        run: |
+          curl --fail --silent --show-error --max-time 15 --retry 2 https://jhon-casta-dev.jhoncastamorales.workers.dev/ -o "$RUNNER_TEMP/portfolio.html"
+          grep -Fq 'Jhon Castaño | Backend Developer' "$RUNNER_TEMP/portfolio.html"
+          node scripts/check-headers.mjs https://jhon-casta-dev.jhoncastamorales.workers.dev/

@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import config from '../astro.config.mjs';
 
-const url = new URL(process.argv[2] || config.site);
+const url = new URL(process.argv[2] || (await import('../astro.config.mjs')).default.site);
 const rules = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
 const response = await fetch(url, {
   method: 'HEAD',
