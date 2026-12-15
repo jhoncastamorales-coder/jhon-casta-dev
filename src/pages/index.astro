@@ -40,7 +40,7 @@ const experience = [
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
     <link rel="preload" href={fontURL} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -75,7 +75,7 @@ const experience = [
         <Tools />
       </header>
       <div class="screen">
-        <div id="output" tabindex="-1">
+        <div id="output" tabindex="0" role="region" aria-label="Contenido de la terminal">
           <section id="perfil">
             <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> whoami</div>
             <div class="bio">

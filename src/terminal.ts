@@ -60,18 +60,22 @@ function mountTerminal() {
     error.textContent = '';
     showMatches();
   };
+  const resetScroll = () => {
+    output.scrollTop = 0;
+    output.parentElement!.scrollTop = 0;
+  };
   const focusResult = () => {
     const heading = output.querySelector<HTMLElement>('section:not([hidden]) :is(h1,h2)') ?? output;
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
-    window.scrollTo(0,0);
+    resetScroll();
   };
   const render = (cmd: Command, animate: boolean, focus = false, typed = false) => {
     const target = cmd === 'whoami' ? 'perfil' : cmd;
     const update = () => {
       document.getElementById('notice')?.replaceChildren();
       document.getElementById('manual-copy')?.setAttribute('hidden','');
-      githubLink.hidden = cmd === 'contact' || cmd === 'github';
+      githubLink.classList.toggle('duplicate', cmd === 'contact' || cmd === 'github');
       erase.open = false;
       output.querySelectorAll('section').forEach(section => {
         section.hidden = section.id !== target;
@@ -108,7 +112,7 @@ function mountTerminal() {
         else focusResult();
         hint.textContent = commands[cmd] + (visible && typed ? '. Alt + flecha abajo para ir al resultado.' : '');
       }
-      if (location.hash !== '#privacy') window.scrollTo(0,0);
+      resetScroll();
     };
     transition?.skipTransition();
     const changed = current !== cmd;

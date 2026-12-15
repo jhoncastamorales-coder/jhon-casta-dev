@@ -1,5 +1,30 @@
 import { test, expect } from '@playwright/test';
 
+test('La ventana permanece fija al recorrer la terminal', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForSelector('form');
+  for (const [width, height] of [[1366,768],[390,844],[667,375]]) {
+    await page.setViewportSize({width,height});
+    const frame = page.locator('main');
+    const bounds = await frame.boundingBox();
+    await page.locator('nav [data-cmd=experiencia]').click();
+    await expect(page.locator('#experiencia')).toBeVisible();
+    await expect(frame).toHaveJSProperty('scrollTop',0);
+    expect(await frame.boundingBox()).toEqual(bounds);
+    const area = page.locator(height < 576 ? '.screen' : '#output');
+    const footer = page.locator('footer');
+    const before = await footer.boundingBox();
+    await area.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    expect(await area.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    expect(await footer.boundingBox()).toEqual(before);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+    await page.locator('nav [data-cmd=whoami]').click();
+    await expect(area).toHaveJSProperty('scrollTop',0);
+    expect(await frame.boundingBox()).toEqual(bounds);
+  }
+});
+
 test('Enlaces directos, historial y fichas de proyectos', async ({page}) => {
   await page.goto('/#projects');
   await expect(page.locator('#projects')).toBeVisible();

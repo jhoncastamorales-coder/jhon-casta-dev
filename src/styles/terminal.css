@@ -5,6 +5,58 @@
     --glow: oklch(from var(--amber) l c h / .12);
   }
 }
+body {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  padding-block: min(4dvh, 3rem);
+  grid-template-rows: minmax(0, 1fr);
+}
+@media (max-width: 680px) {
+  body { padding-block: min(12px, 3dvh) }
+}
+main {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+}
+.wide { padding: 0 }
+.wide main { width: 100%; border-radius: 0 }
+.wide .screen { width: min(100%, 1250px); margin-inline: auto }
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-block: clamp(12px, 3dvh, 40px);
+  overflow-y: auto;
+}
+.screen > * { flex-shrink: 0 }
+#output {
+  flex: 1 1 auto;
+  min-height: min(7rem, 45%);
+  overflow-y: auto;
+  padding: 6px;
+  margin: -6px;
+  scroll-padding-block: .75rem;
+}
+.screen, #output, footer, #privacy {
+  scrollbar-width: thin;
+  scrollbar-color: #666971 transparent;
+}
+footer, #privacy { max-height: 30dvh; overflow-y: auto }
+footer .github-button.duplicate { visibility: hidden }
+#perfil .line a { display: inline-flex; gap: .5ch }
+form { margin-top: 1rem; padding-top: .75rem }
+/* En ventanas bajas, el campo y el resultado comparten el desplazamiento. */
+@media (max-height: 36rem) {
+  .screen { padding-block: 12px }
+  #output { flex: 1 0 auto; overflow: visible }
+  footer { max-height: 22dvh }
+  #privacy { max-height: 24dvh }
+}
 h1, h2, h3 { text-wrap: balance }
 p { text-wrap: pretty }
 .screen, .bio > *, dd, button, .line, li { min-width: 0; overflow-wrap: anywhere }

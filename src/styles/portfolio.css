@@ -33,9 +33,6 @@ main {
   overflow: hidden;
   box-shadow: 0 24px 80px #0008;
 }
-.wide { padding: 0 }
-.wide main { width: 100%; min-height: 100svh; border-radius: 0; display: flex; flex-direction: column }
-.wide .screen { width: min(100%, 1250px); margin: auto }
 header, footer, .lights, .meta, .meta span, nav, a, ul, li, form {
   display: flex;
   align-items: center;
