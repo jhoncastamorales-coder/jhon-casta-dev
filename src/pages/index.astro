@@ -4,7 +4,7 @@ import '../styles/portfolio.css';
 import '../styles/terminal.css';
 import { commands } from '../commands';
 import photo from '../../logo.jpeg';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import preview from '../portfolio-preview.jpg';
 import Starfield from '../components/Starfield.astro';
 import Projects from '../components/Projects.astro';
@@ -24,11 +24,33 @@ const stack = [
   { category: 'Contenedores', tools: [siDocker, { ...siPodman, hex: 'BD71D6' }] },
   { category: 'Pruebas', tools: [siPostman, { ...siInsomnia, hex: 'A88BFF' }, { title: 'Playwright' }, siK6] }
 ];
-const title = 'Jhon Castaño | Backend Developer';
+const author = 'Jhon Castaño';
+const role = 'Backend Developer';
+const title = `${author} | ${role} en Colombia`;
 const canonical = new URL('/', Astro.site ?? Astro.url);
 const previewURL = new URL(preview.src, canonical);
-const previewAlt = 'Jhon Castaño, Backend Developer. NestJS, TypeScript y MariaDB.';
-const description = 'Desarrollador backend y fullstack en Santa Marta, Colombia. NestJS, TypeScript y MariaDB. Disponible para trabajo remoto.';
+const previewAlt = `${author}, ${role}. NestJS, TypeScript y MariaDB.`;
+const description = `Soy ${author}, desarrollador de software en Santa Marta, Colombia. Trabajo en backend con NestJS, TypeScript y MariaDB. Disponible para trabajo remoto.`;
+const portrait = await getImage({ src: photo, width: 540, format: 'webp', quality: 85 });
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.href,
+  name: title,
+  description,
+  inLanguage: 'es-CO',
+  mainEntity: {
+    '@type': 'Person',
+    '@id': new URL('#jhon-castano', canonical).href,
+    name: author,
+    alternateName: ['Jhon Castano', 'jhoncastamorales-coder'],
+    jobTitle: [role, 'Software Developer', 'Fullstack Developer', 'Desarrollador backend', 'Desarrollador de software'],
+    url: canonical.href,
+    image: new URL(portrait.src, canonical).href,
+    sameAs: [github],
+    knowsAbout: [...primaryStack.map(tool => tool.title), 'Arquitectura de software', 'PostgreSQL', 'Docker'],
+  },
+};
 const experience = [
   ['Arquitectura de software', 'Aplico principios SOLID y elijo entre arquitectura hexagonal, diseño guiado por el dominio (DDD) y arquitectura modular según las necesidades de cada proyecto.'],
   ['Infraestructura y datos', 'Administro servidores VPS y bases de datos relacionales en producción. Integro aplicaciones con AWS S3, Google Cloud Storage y servidores SFTP.'],
@@ -43,8 +65,10 @@ const experience = [
     <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
     <link rel="preload" href={fontURL} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
+    <meta name="author" content={author} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(profile).replace(/</g, '\\u003c')} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_CO" />
@@ -80,9 +104,9 @@ const experience = [
             <div class="line"><span class="prompt">jhon@portfolio<em>:<b>~</b>$</em></span> whoami</div>
             <div class="bio">
               <div>
-                <h1>Jhon Castaño<b class="cursor" aria-hidden="true">_</b></h1>
-                <h2>Backend Developer</h2>
-                <p>Desarrollador fullstack con enfoque en backend y arquitectura de software. Diseño sistemas que los equipos pueden mantener, operar y hacer evolucionar.</p>
+                <h1>{author}<b class="cursor" aria-hidden="true">_</b></h1>
+                <h2>{role}</h2>
+                <p>Soy desarrollador fullstack con enfoque en backend y arquitectura de software. Diseño sistemas que los equipos pueden mantener, operar y hacer evolucionar.</p>
                 <div class="meta">
                   <span><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Santa Marta, Colombia</span>
                   <span class="available"><i></i>Disponible para trabajo remoto</span>
@@ -146,8 +170,8 @@ const experience = [
             <div class="fetch">
               <pre aria-hidden="true">{'     ██  ██████\n     ██ ██     \n     ██ ██     \n██   ██ ██     \n █████   ██████'}</pre>
               <dl>
-                <div><dt>Usuario</dt><dd>Jhon Castaño</dd></div>
-                <div><dt>Rol</dt><dd>Backend Developer</dd></div>
+                <div><dt>Usuario</dt><dd>{author}</dd></div>
+                <div><dt>Rol</dt><dd lang="en">Software Developer · Backend</dd></div>
                 <div><dt>Ubicación</dt><dd>Santa Marta, CO</dd></div>
                 <div><dt>Stack</dt><dd>NestJS · TypeScript · MariaDB</dd></div>
                 <div><dt>Interfaz</dt><dd>Astro · Terminal web</dd></div>
