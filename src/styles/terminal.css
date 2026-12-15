@@ -141,7 +141,8 @@ dialog h2 { margin-top: 0 }
 }
 .project-grid small { color: var(--green) }
 .production-link { margin-bottom: 1.25rem }
-.production-link a, #contact .actions a, #error-help, #erase-history button { color: var(--green); text-decoration: underline; text-underline-offset: .2em }
+.production-link a, #contact dd a, #error-help, #erase-history button { color: var(--green); text-decoration: underline; text-underline-offset: .2em }
+#contact dd a { display: inline; overflow-wrap: anywhere }
 #error-help, #erase-history button { min-height: 44px }
 #erase-history summary { color: var(--amber) }
 #output :is(h1,h2):focus-visible { outline: 2px solid var(--amber); outline-offset: 4px }

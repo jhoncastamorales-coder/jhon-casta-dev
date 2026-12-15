@@ -16,6 +16,8 @@ import {
 } from 'simple-icons';
 
 const github = 'https://github.com/jhoncastamorales-coder';
+const linkedin = 'https://www.linkedin.com/in/jhon-casta%C3%B1o-desarrollador/';
+const contactEmail = 'jhoncastamorales@gmail.com';
 const mariaDB = { ...siMariadb, hex: '87C9DE' };
 const primaryStack = [siNestjs, siTypescript, mariaDB];
 const stack = [
@@ -47,7 +49,7 @@ const profile = {
     jobTitle: [role, 'Software Developer', 'Fullstack Developer', 'Desarrollador backend', 'Desarrollador de software'],
     url: canonical.href,
     image: new URL(portrait.src, canonical).href,
-    sameAs: [github],
+    sameAs: [github, linkedin],
     knowsAbout: [...primaryStack.map(tool => tool.title), 'Arquitectura de software', 'PostgreSQL', 'Docker'],
   },
 };
@@ -158,9 +160,13 @@ const experience = [
           </section>
           <section id="contact">
             <h2>Contacto</h2>
-            <p>Estoy en Santa Marta, Colombia, y disponible para trabajar en remoto. Puedes encontrarme en GitHub.</p>
+            <p>Estoy en Santa Marta, Colombia, y disponible para trabajar en remoto.</p>
+            <dl>
+              <div><dt>Correo</dt><dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href={linkedin} rel="noreferrer">Jhon Castaño ↗</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href={github} rel="noreferrer">@jhoncastamorales-coder ↗</a></dd></div>
+            </dl>
             <div class="actions">
-              <a href={github} rel="noreferrer">@jhoncastamorales-coder ↗</a>
               <button data-copy={github} hidden>Copiar GitHub</button>
               <button data-share hidden>Compartir sección</button>
             </div>

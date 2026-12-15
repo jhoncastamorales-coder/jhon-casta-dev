@@ -3,7 +3,7 @@ export const commands = {
   stack: 'Stack completo',
   projects: 'Proyectos y código',
   experiencia: 'Experiencia y enfoque técnico',
-  contact: 'Contacto y perfil público',
+  contact: 'Contacto y perfiles públicos',
   neofetch: 'Ficha del desarrollador',
   vitals: 'Rendimiento de esta visita',
   history: 'Historial de esta sesión',
